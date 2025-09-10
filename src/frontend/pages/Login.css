@@ -1,0 +1,238 @@
+.login-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.login-left {
+  flex: 1;
+  background: linear-gradient(135deg, #ff6b6b, #ffa500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  width: 80%;
+  height: 80%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.children-eating {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.child-1 {
+  width: 60px;
+  height: 80px;
+  background: #fff;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.child-1::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: #333;
+  border-radius: 50%;
+  top: 10px;
+  left: 10px;
+}
+
+.child-2 {
+  width: 50px;
+  height: 70px;
+  background: #fff;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.child-2::before {
+  content: '';
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: #333;
+  border-radius: 50%;
+  top: 8px;
+  left: 7px;
+}
+
+.food-plate {
+  width: 80px;
+  height: 80px;
+  background: #4CAF50;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.food-plate::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #FF9800;
+  border-radius: 50%;
+  top: 20px;
+  left: 20px;
+}
+
+.food-plate::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #FFC107;
+  border-radius: 50%;
+  top: 30px;
+  right: 20px;
+}
+
+.login-right {
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.input-group {
+  position: relative;
+}
+
+.login-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 2px solid #ffa500;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #333;
+  background: #fff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+  transform: translateY(-2px);
+}
+
+.login-input::placeholder {
+  color: #999;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #ff6b6b, #ffa500);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+  
+  .login-left {
+    flex: 0.4;
+  }
+  
+  .login-right {
+    flex: 0.6;
+    padding: 20px;
+  }
+  
+  .login-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .login-form {
+    gap: 1.5rem;
+  }
+}
+

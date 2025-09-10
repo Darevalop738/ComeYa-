@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMEYA! - Sistema de Comedores Comunitarios</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo h1 {
+            color: #ff6b6b;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #ffa500;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            min-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .login-image {
+            text-align: center;
+            color: white;
+        }
+        
+        .login-image i {
+            font-size: 8rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .login-right {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-form h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .login-form p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+        
+        .dashboard-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .dashboard-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+        
+        .card h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        /* Map Screen */
+        .map-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+            height: 80vh;
+        }
+        
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .map-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 60vh;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .comedores-list {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        
+        .comedor-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .comedor-card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comedor-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .login-left {
+                min-height: 40vh;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>COMEYA!</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showScreen('login')">Inicio</a></li>
+                    <li><a href="#" onclick="showScreen('map')">Mapa</a></li>
+                    <li><a href="#" onclick="showScreen('dashboard')">Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Login Screen -->
+            <div id="login-screen" class="login-container">
+                <div class="login-left">
+                    <div class="login-image">
+                        <i class="fas fa-heart"></i>
+                        <h2>Alimentando Comunidades</h2>
+                        <p>Conectamos comedores comunitarios con las personas que más lo necesitan</p>
+                    </div>
+                </div>
+                <div class="login-right">
+                    <form class="login-form" onsubmit="handleLogin(event)">
+                        <h2>¡Bienvenido!</h2>
+                        <p>Inicia sesión para acceder al sistema</p>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required placeholder="tu@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" required placeholder="Tu contraseña">
+                        </div>
+                        
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard Screen -->
+            <div id="dashboard-screen" class="dashboard hidden">
+                <div class="dashboard-header">
+                    <h1>Dashboard COMEYA!</h1>
+                    <p>Gestiona comedores comunitarios de manera eficiente</p>
+                </div>
+                
+                <div class="dashboard-cards">
+                    <div class="card" onclick="showScreen('map')">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Mapa de Comedores</h3>
+                        <p>Visualiza todos los comedores en el mapa</p>
+                    </div>
+                    
+                    <div class="card" onclick="alert('Funcionalidad en desarrollo')">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Crear Comedor</h3>
+                        <p>Registra un nuevo comedor comunitario</p>
+                    </div>
+                    
+                    <div class="card" onclick="alert('Funcionalidad en desarrollo')">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Estadísticas</h3>
+                        <p>Ver reportes y métricas del sistema</p>
+                    </div>
+                    
+                    <div class="card" onclick="alert('Funcionalidad en desarrollo')">
+                        <i class="fas fa-users"></i>
+                        <h3>Usuarios</h3>
+                        <p>Gestionar usuarios del sistema</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Screen -->
+            <div id="map-screen" class="map-container hidden">
+                <div class="map-header">
+                    <h2><i class="fas fa-map-marked-alt"></i> Mapa de Comedores Comunitarios</h2>
+                    <button onclick="showScreen('dashboard')" style="background: #ff6b6b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                </div>
+                
+                <div class="map-placeholder">
+                    <div>
+                        <i class="fas fa-map" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                        <h3>Mapa Interactivo</h3>
+                        <p>Aquí se mostrarían los comedores comunitarios en el mapa</p>
+                    </div>
+                </div>
+                
+                <div class="comedores-list">
+                    <div class="comedor-card">
+                        <h4><i class="fas fa-utensils"></i> Comedor San Juan</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. San Juan 123, Lima</p>
+                        <p><i class="fas fa-clock"></i> Lunes a Viernes 12:00-14:00</p>
+                        <p><i class="fas fa-star"></i> Calificación: 4.8/5</p>
+                    </div>
+                    
+                    <div class="comedor-card">
+                        <h4><i class="fas fa-utensils"></i> Comedor Los Olivos</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> Jr. Los Olivos 456, Lima</p>
+                        <p><i class="fas fa-clock"></i> Todos los días 11:30-15:00</p>
+                        <p><i class="fas fa-star"></i> Calificación: 4.5/5</p>
+                    </div>
+                    
+                    <div class="comedor-card">
+                        <h4><i class="fas fa-utensils"></i> Comedor Villa El Salvador</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Villa El Salvador 789, Lima</p>
+                        <p><i class="fas fa-clock"></i> Lunes a Sábado 12:00-16:00</p>
+                        <p><i class="fas fa-star"></i> Calificación: 4.2/5</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Función para mostrar diferentes pantallas
+        function showScreen(screenName) {
+            // Ocultar todas las pantallas
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('map-screen').classList.add('hidden');
+            
+            // Mostrar la pantalla seleccionada
+            document.getElementById(screenName + '-screen').classList.remove('hidden');
+        }
+
+        // Función para manejar el login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                // Simular login exitoso
+                localStorage.setItem('user', JSON.stringify({ email: email }));
+                showScreen('dashboard');
+            } else {
+                alert('Por favor completa todos los campos');
+            }
+        }
+
+        // Verificar si el usuario ya está logueado
+        window.onload = function() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                showScreen('dashboard');
+            } else {
+                showScreen('login');
+            }
+        };
+
+        // Función para cerrar sesión
+        function logout() {
+            localStorage.removeItem('user');
+            showScreen('login');
+        }
+
+        // Agregar botón de cerrar sesión al header cuando esté logueado
+        function addLogoutButton() {
+            const header = document.querySelector('.header');
+            const user = localStorage.getItem('user');
+            if (user) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Cerrar Sesión';
+                logoutBtn.style.cssText = 'background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;';
+                logoutBtn.onclick = logout;
+                header.appendChild(logoutBtn);
+            }
+        }
+
+        // Llamar a la función cuando se carga la página
+        window.onload = function() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                showScreen('dashboard');
+                addLogoutButton();
+            } else {
+                showScreen('login');
+            }
+        };
+    </script>
+</body>
+</html>
